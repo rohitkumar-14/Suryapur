@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सूर्यपुरा ग्राम विकास पोर्टल</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#16a34a', // green
+                        secondary: '#f59e0b', // amber
+                        dark: '#1f2937',
+                        light: '#f9fafb'
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        heading: ['Yatra One', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+        h1, h2, h3, .brand-font { font-family: 'Yatra One', cursive; }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('https://picsum.photos/seed/suryapura1/1920/1080');
+            background-size: cover;
+            background-position: center;
+        }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-10px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        
+        /* Animation Classes */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        /* Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating { animation: float 4s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-light text-gray-800 antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center gap-3">
+                        <div class="bg-primary text-white p-2 rounded-full h-10 w-10 flex items-center justify-center animate-pulse">
+                            <i class="fa-solid fa-leaf text-xl"></i>
+                        </div>
+                        <span class="font-bold text-2xl brand-font text-primary tracking-wide">सूर्यपुरा</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-primary font-bold transition-colors border-b-2 border-primary">Home</a>
+                    <a href="#initiatives" class="text-gray-600 hover:text-primary font-medium transition-colors">पहल</a>
+                    <a href="#panchayat" class="text-gray-600 hover:text-primary font-medium transition-colors">पंचायत</a>
+                    <a href="#" class="bg-primary text-white px-5 py-2 rounded-full font-medium hover:bg-green-700 transition-all shadow-lg shadow-green-500/30 hover:shadow-green-500/50 transform hover:-translate-y-0.5">लॉगिन / डिजिटल ID</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg min-h-[80vh] py-20 flex items-center relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+            <div class="max-w-3xl text-white fade-up visible">
+                <span class="inline-block py-1 px-4 rounded-full bg-secondary/90 text-white font-semibold text-sm mb-6 backdrop-blur-md shadow-lg">
+                    एक नई सुबह, एक नया सूर्यपुरा
+                </span>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+                    सशक्त गाँव,<br> <span class="text-secondary">समृद्ध राष्ट्र</span>
+                </h1>
+                <p class="text-lg sm:text-xl md:text-2xl mb-8 font-light text-gray-200 leading-relaxed">
+                    सूर्यपुरा ग्राम विकास पोर्टल आपका स्वागत करता है। एक ऐसी पहल जहाँ परंपरा और तकनीक का संगम होता है। हमारा संकल्प: हर किसान समृद्ध हो, हर बच्चा शिक्षित हो, और हमारी पंचायत डिजिटल तकनीक से पारदर्शी बने।
+                </p>
+                <!-- Fixed flex wrapping and button sizes for mobile -->
+                <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full sm:w-auto">
+                    <a href="#initiatives" class="bg-primary text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-green-600 transition-all text-center shadow-lg shadow-green-500/40 transform hover:-translate-y-1 w-full sm:w-auto">
+                        विकास यात्रा देखें
+                    </a>
+                    <a href="#" class="bg-white/10 backdrop-blur-md text-white border-2 border-white/50 px-8 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition-all text-center w-full sm:w-auto">
+                        सुझाव दें
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Leader / Vision Section -->
+    <section class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2 relative fade-up">
+                    <div class="absolute inset-0 bg-primary rounded-3xl transform -translate-x-4 translate-y-4 opacity-10"></div>
+                    <img src="https://picsum.photos/seed/leader8/800/600" alt="Visionary Leader" class="rounded-3xl relative z-10 w-full object-cover h-[400px] md:h-[500px] shadow-2xl floating">
+                    <div class="absolute -bottom-6 -right-6 md:bottom-10 md:-right-10 z-20 bg-white p-5 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-4">
+                        <div class="bg-secondary/20 p-3 rounded-full text-secondary text-2xl">
+                            <i class="fa-solid fa-quote-left"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-lg text-dark">राम सिंह</p>
+                            <p class="text-sm text-gray-600">ग्राम प्रधान एवं विकास दूत</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 fade-up delay-200">
+                    <h2 class="text-4xl md:text-5xl font-bold text-dark mb-6">"हमारा गाँव, हमारा गौरव"</h2>
+                    <div class="w-20 h-1.5 bg-secondary mb-8 rounded-full"></div>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        सूर्यपुरा सिर्फ एक गाँव नहीं, बल्कि एक परिवार है। हमारा लक्ष्य शहरी सुविधाओं को ग्रामीण परिवेश के अनुकूल बनाकर, जड़ों से जुड़े रहकर आसमान छूना है। हम एक ऐसे समाज का निर्माण कर रहे हैं जहाँ हर नागरिक आत्मनिर्भर और सशक्त हो।
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        हम तकनीक का इस्तेमाल अपने किसानों की उपज बढ़ाने, बच्चों की शिक्षा को विश्वस्तरीय बनाने और पंचायत के हर फैसले में 100% पारदर्शिता लाने के लिए कर रहे हैं। आइए, मिलकर सूर्यपुरा को देश का सबसे आदर्श गाँव बनाएं।
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-4 bg-gray-50 p-3 rounded-xl border border-gray-100">
+                            <div class="bg-primary/10 text-primary p-2 rounded-full"><i class="fa-solid fa-check text-xl"></i></div>
+                            <span class="font-medium text-gray-700 text-lg">100% साक्षरता का लक्ष्य</span>
+                        </li>
+                        <li class="flex items-center gap-4 bg-gray-50 p-3 rounded-xl border border-gray-100">
+                            <div class="bg-primary/10 text-primary p-2 rounded-full"><i class="fa-solid fa-check text-xl"></i></div>
+                            <span class="font-medium text-gray-700 text-lg">आधुनिक कृषि तकनीक एवं जैविक खेती</span>
+                        </li>
+                        <li class="flex items-center gap-4 bg-gray-50 p-3 rounded-xl border border-gray-100">
+                            <div class="bg-primary/10 text-primary p-2 rounded-full"><i class="fa-solid fa-check text-xl"></i></div>
+                            <span class="font-medium text-gray-700 text-lg">पक्की सड़कें, शुद्ध जल और 24x7 बिजली</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Initiatives Section -->
+    <section id="initiatives" class="py-24 bg-gray-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-dark mb-4">प्रमुख विकास पहल</h2>
+                <div class="w-24 h-1.5 bg-primary mx-auto rounded-full"></div>
+                <p class="mt-6 text-xl text-gray-600 max-w-2xl mx-auto">गाँव के सर्वांगीण विकास और नागरिकों के जीवन स्तर को सुधारने के हमारे चार प्रमुख स्तंभ</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-3xl p-8 shadow-md border border-gray-100 card-hover group fade-up delay-100">
+                    <div class="w-20 h-20 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                        <i class="fa-solid fa-book-open-reader group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-dark">आधुनिक शिक्षा</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">स्मार्ट क्लासरूम, ई-लाइब्रेरी और कौशल विकास केंद्र। हमारा हर बच्चा भविष्य की चुनौतियों के लिए पूरी तरह तैयार है।</p>
+                    <a href="#" class="inline-flex items-center justify-center w-full bg-blue-50 text-blue-600 font-semibold py-3 rounded-xl hover:bg-blue-600 hover:text-white transition-colors">और जानें <i class="fa-solid fa-arrow-right ml-2 text-sm"></i></a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-3xl p-8 shadow-md border border-gray-100 card-hover group fade-up delay-200">
+                    <div class="w-20 h-20 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:bg-green-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                        <i class="fa-solid fa-tractor group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-dark">उन्नत किसान</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">मृदा परीक्षण, मौसम की सटीक जानकारी और ई-मंडी से जुड़कर किसानों की आय दोगुनी करने का निरंतर प्रयास।</p>
+                    <a href="#" class="inline-flex items-center justify-center w-full bg-green-50 text-green-600 font-semibold py-3 rounded-xl hover:bg-green-600 hover:text-white transition-colors">और जानें <i class="fa-solid fa-arrow-right ml-2 text-sm"></i></a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-3xl p-8 shadow-md border border-gray-100 card-hover group fade-up delay-300">
+                    <div class="w-20 h-20 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:bg-amber-500 group-hover:text-white transition-all duration-300 shadow-sm">
+                        <i class="fa-solid fa-road group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-dark">पक्की सड़कें</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">खेतों से मुख्य बाज़ार तक और हर घर तक पक्की सड़क। सौर ऊर्जा से जगमगाती हमारी सुरक्षित और स्वच्छ गलियां।</p>
+                    <a href="#" class="inline-flex items-center justify-center w-full bg-amber-50 text-amber-600 font-semibold py-3 rounded-xl hover:bg-amber-500 hover:text-white transition-colors">और जानें <i class="fa-solid fa-arrow-right ml-2 text-sm"></i></a>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-3xl p-8 shadow-md border border-gray-100 card-hover group fade-up delay-400">
+                    <div class="w-20 h-20 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:bg-purple-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                        <i class="fa-solid fa-id-card-clip group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-dark">डिजिटल पहचान</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">हर निवासी का अपना स्मार्ट डिजिटल कार्ड। सरकारी योजनाएं, पंचायत सेवाएं और बैंकिंग अब घर बैठे मोबाइल पर।</p>
+                    <a href="#" class="inline-flex items-center justify-center w-full bg-purple-50 text-purple-600 font-semibold py-3 rounded-xl hover:bg-purple-600 hover:text-white transition-colors">और जानें <i class="fa-solid fa-arrow-right ml-2 text-sm"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Panchayat & Governance -->
+    <section id="panchayat" class="py-24 relative overflow-hidden bg-dark text-white">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary to-blue-600"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-[2rem] p-8 md:p-14 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-12 fade-up">
+                <div class="md:w-3/5">
+                    <span class="text-secondary font-bold tracking-wider uppercase text-sm mb-2 block">सुशासन और पारदर्शिता</span>
+                    <h2 class="text-3xl md:text-5xl font-bold mb-6">पारदर्शी पंचायत, डिजिटल ग्राम</h2>
+                    <p class="text-lg text-gray-300 mb-4 leading-relaxed">
+                        हमारी पंचायत में हर निर्णय ग्राम सभा की खुली सहमति से लिया जाता है। तकनीक के उपयोग से हमने भ्रष्टाचार को शून्य किया है और योजनाओं का लाभ सीधे लाभार्थियों के बैंक खाते (DBT) में पहुँचाया जा रहा है। 
+                    </p>
+                    <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+                        हमारा ग्राम पंचायत कार्यालय अब पूरी तरह से पेपरलेस है। जन्म/मृत्यु प्रमाण पत्र से लेकर मनरेगा जॉब कार्ड तक, सब कुछ <strong>'सूर्यपुरा ऐप'</strong> पर उपलब्ध है। ई-चौपाल के माध्यम से अब गाँव का हर व्यक्ति अपनी समस्या सीधे पंचायत अध्यक्ष तक पहुँचा सकता है।
+                    </p>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-10">
+                        <div class="bg-black/20 p-4 rounded-xl border border-white/10 text-center">
+                            <p class="text-4xl font-bold text-primary mb-2">100%</p>
+                            <p class="text-sm text-gray-400 font-medium">डिजिटल रिकॉर्ड्स</p>
+                        </div>
+                        <div class="bg-black/20 p-4 rounded-xl border border-white/10 text-center">
+                            <p class="text-4xl font-bold text-secondary mb-2">24/7</p>
+                            <p class="text-sm text-gray-400 font-medium">हेल्पलाइन सेवा</p>
+                        </div>
+                        <div class="bg-black/20 p-4 rounded-xl border border-white/10 text-center hidden md:block">
+                            <p class="text-4xl font-bold text-blue-400 mb-2">0%</p>
+                            <p class="text-sm text-gray-400 font-medium">पेंडिंग कार्य</p>
+                        </div>
+                    </div>
+                    <button class="bg-primary text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-green-500 transition-colors shadow-lg shadow-green-500/30 flex items-center gap-3">
+                        ग्राम सभा के निर्णय देखें <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="md:w-2/5 flex justify-center w-full">
+                    <div class="relative w-full max-w-sm aspect-square floating">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-primary to-secondary rounded-full opacity-20 blur-2xl"></div>
+                        <img src="https://picsum.photos/seed/panchayat2/600/600" alt="Panchayat Meeting" class="w-full h-full object-cover rounded-full border-8 border-white/10 shadow-2xl relative z-10">
+                        
+                        <!-- Floating badge -->
+                        <div class="absolute -bottom-4 -left-4 md:-left-10 bg-white text-dark p-4 rounded-2xl shadow-xl z-20 flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
+                            <div class="bg-green-100 text-green-600 p-3 rounded-full text-xl"><i class="fa-solid fa-award"></i></div>
+                            <div>
+                                <p class="font-bold">आदर्श पंचायत</p>
+                                <p class="text-xs text-gray-500">पुरस्कार विजेता 2025</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-16 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div class="col-span-1 lg:col-span-2">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-primary text-white p-2 rounded-full h-10 w-10 flex items-center justify-center">
+                        <i class="fa-solid fa-leaf text-lg"></i>
+                    </div>
+                    <span class="font-bold text-3xl brand-font text-white">सूर्यपुरा</span>
+                </div>
+                <p class="text-base text-gray-400 max-w-md leading-relaxed mb-6">एक आदर्श ग्राम की ओर बढ़ते कदम। डिजिटल इंडिया का एक जीवंत उदाहरण जहाँ विकास हर घर के दरवाज़े तक पहुँचता है।</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all shadow-lg"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-400 hover:text-white transition-all shadow-lg"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-pink-600 hover:text-white transition-all shadow-lg"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-red-600 hover:text-white transition-all shadow-lg"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold mb-6 text-xl">महत्वपूर्ण लिंक</h4>
+                <ul class="space-y-3 text-base">
+                    <li><a href="#" class="hover:text-primary transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs"></i> ग्राम पंचायत संपर्क</a></li>
+                    <li><a href="#" class="hover:text-primary transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs"></i> ई-किसान पोर्टल</a></li>
+                    <li><a href="#" class="hover:text-primary transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs"></i> विद्यालय सूचना</a></li>
+                    <li><a href="#" class="hover:text-primary transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs"></i> स्वास्थ्य एवं चिकित्सा</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold mb-6 text-xl">संपर्क करें</h4>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-primary"></i> 
+                        <span>ग्राम पंचायत सचिवालय, मेन रोड, सूर्यपुरा, पिन - 123456</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-primary"></i> 
+                        <span>1800-XXX-XXXX (टोल फ्री)</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-primary"></i> 
+                        <span>contact@suryapura.gov.in</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+                <p>&copy; 2026 सूर्यपुरा ग्राम पंचायत. सर्वाधिकार सुरक्षित.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Animation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+            document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
